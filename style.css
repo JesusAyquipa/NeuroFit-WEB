@@ -1,0 +1,242 @@
+/* --- 1. VARIABLES Y RESET --- */
+:root {
+    /* PALETA DE COLORES EXACTA DEL LOGO NEUROFIT */
+    --primary-color: #1A4998;   /* Azul rey fuerte (Cerebro y texto principal) */
+    --secondary-color: #3BB4E5; /* Celeste vibrante (Figura humana) */
+    --accent-color: #0A1128;    /* Azul muy oscuro/negro (Cabeza figura, textos oscuros) */
+    
+    --text-dark: #1f2937;       /* Gris oscuro para párrafos (mejor lectura) */
+    --text-light: #6b7280;      /* Gris medio para subtítulos */
+    --bg-light: #f0f7ff;        /* Un fondo azulado muy muy claro */
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; /* Para que el menú fijo no tape el título al hacer scroll */ }
+body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+h1, h2, h3 { color: var(--primary-color); font-weight: 700; line-height: 1.2; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; }
+.section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 3rem; font-size: 1.2rem; }
+.align-left { text-align: left; } /* Utilidad para alinear títulos a la izquierda */
+
+/* --- 2. BOTONES --- */
+.btn {
+    display: inline-block; background-color: var(--primary-color); color: var(--white); padding: 1rem 2.2rem;
+    border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; border: 2px solid transparent; cursor: pointer;
+}
+.btn:hover { background-color: var(--secondary-color); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(26, 73, 152, 0.3); }
+.btn-outline { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+.btn-outline:hover { background-color: var(--primary-color); color: var(--white); }
+.btn-sm { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+.full-width { display: block; text-align: center; width: 100%; }
+
+/* --- 3. CABECERA Y NAVEGACIÓN --- */
+header { background-color: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; transition: all 0.3s ease; height: 80px; display: flex; align-items: center; }
+header.scrolled { height: 70px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.nav-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+/* Estilos para el logo en la cabecera */
+.logo-link { display: flex; align-items: center; height: 100%; }
+.logo-img {
+    height: 60px; /* Altura inicial del logo */
+    width: auto;
+    transition: all 0.3s ease;
+}
+header.scrolled .logo-img { height: 50px; /* Se achica ligeramente al hacer scroll */ }
+
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a:not(.btn) { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: 0.3s; font-size: 1rem; position: relative; }
+.nav-links a:not(.btn):hover { color: var(--primary-color); }
+.nav-links a:not(.btn)::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--secondary-color); transition: width 0.3s; }
+.nav-links a:not(.btn):hover::after { width: 100%; }
+.nav-btn { margin-left: 1rem; background-color: var(--secondary-color); } /* El botón del menú en celeste */
+.nav-btn:hover { background-color: var(--primary-color); }
+
+
+/* --- 4. SECCIÓN HERO (Principal) --- */
+.hero {
+    /* Fondo con gradiente azulado y una imagen de fondo médica */
+    background: linear-gradient(135deg, rgba(240, 247, 255, 0.95) 0%, rgba(230, 240, 255, 0.9) 100%), url('https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+    padding: 180px 0 100px; min-height: 90vh; display: flex; align-items: center;
+}
+.hero-text { max-width: 700px; }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; color: var(--accent-color); }
+.hero h1 span { color: var(--primary-color); background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 1.25rem; color: var(--text-dark); margin-bottom: 2.5rem; opacity: 0.9; }
+.hero-btns { display: flex; gap: 1rem; }
+
+/* --- 5. SECCIÓN QUIÉNES SOMOS (REDISEÑADA) --- */
+.about-section { padding: 100px 0; background-color: var(--white); }
+.about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+/* Columna de imagen */
+.about-image { position: relative; }
+.about-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); object-fit: cover; height: 500px; }
+/* Un pequeño detalle decorativo detrás de la imagen */
+.about-image::before { content: ''; position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 3px solid var(--secondary-color); border-radius: 20px; z-index: -1; opacity: 0.5; }
+
+/* Columna de texto */
+.about-text .lead { font-size: 1.2rem; color: var(--primary-color); font-weight: 500; margin-bottom: 1.5rem; }
+.mission-vision-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.mv-box { background-color: var(--bg-light); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary-color); transition: 0.3s; }
+.mv-box:hover { transform: translateX(5px); background-color: #e6f0ff; }
+.mv-box h3 { font-size: 1.2rem; margin-bottom: 0.5rem; display: flex; align-items: center; }
+.mv-icon { color: var(--secondary-color); margin-right: 10px; font-size: 1.1rem; }
+.mv-box p { font-size: 0.95rem; color: var(--text-light); margin-bottom: 0; }
+
+
+/* --- 6. SECCIÓN SERVICIOS --- */
+.services-section { padding: 100px 0; background-color: var(--bg-light); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+.service-card { background-color: var(--white); padding: 3rem 2rem; border-radius: 15px; text-align: center; transition: all 0.3s ease; border-bottom: 3px solid transparent; box-shadow: var(--shadow); }
+.service-card:hover { transform: translateY(-10px); border-bottom: 3px solid var(--secondary-color); }
+.icon-box { width: 80px; height: 80px; background-color: rgba(59, 180, 229, 0.1); color: var(--primary-color); font-size: 2rem; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 1.5rem; transition: 0.3s; }
+.service-card:hover .icon-box { background-color: var(--primary-color); color: var(--white); }
+.service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.service-card p { color: var(--text-light); margin-bottom: 1.5rem; }
+.service-list { text-align: left; list-style: none; padding-left: 1rem; }
+.service-list li { margin-bottom: 0.5rem; color: var(--text-dark); font-size: 0.95rem; position: relative; }
+.service-list li::before { content: '•'; color: var(--secondary-color); font-weight: bold; display: inline-block; width: 1em; margin-left: -1em; }
+
+/* --- 7. SECCIÓN UBICACIÓN --- */
+.location-section { padding: 100px 0; background-color: var(--white); }
+.location-content { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: stretch; }
+.location-info-card { background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); color: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; }
+.location-info-card h3 { color: var(--white); margin-bottom: 2rem; font-size: 1.8rem; }
+.info-item { display: flex; align-items: flex-start; margin-bottom: 1.5rem; }
+.info-item i { font-size: 1.5rem; color: var(--secondary-color); margin-right: 1rem; margin-top: 5px; }
+.info-item strong { display: block; font-size: 1.1rem; margin-bottom: 0.3rem; }
+.info-item p { opacity: 0.9; font-size: 0.95rem; }
+.map-container { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); min-height: 450px; }
+
+/* --- 8. FOOTER --- */
+footer { background-color: var(--accent-color); color: rgba(255,255,255,0.7); padding-top: 4rem; }
+.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; padding-bottom: 3rem; }
+.footer-logo h3 { color: var(--white); margin-bottom: 1rem; }
+.footer-links h3, .footer-contact h3 { color: var(--white); margin-bottom: 1.5rem; font-size: 1.2rem; }
+.footer-links a { display: block; text-decoration: none; color: rgba(255,255,255,0.7); margin-bottom: 0.8rem; transition: 0.3s; }
+.footer-links a:hover { color: var(--secondary-color); padding-left: 5px; }
+.footer-bottom { text-align: center; padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+
+/* --- 9. ANIMACIONES (Se activan con JS) --- */
+.animate-on-scroll { opacity: 0; transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.slide-up { transform: translateY(60px); }
+.fade-in { transform: scale(0.96); }
+.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Animación de pulso para el botón de cita */
+@keyframes pulse-blue {
+    0% { box-shadow: 0 0 0 0 rgba(59, 180, 229, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(59, 180, 229, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(59, 180, 229, 0); }
+}
+.animate-pulse { animation: pulse-blue 2s infinite; }
+
+/* --- 10. RESPONSIVE DESIGN (Móviles) --- */
+@media (max-width: 968px) {
+    .about-container { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image { order: -1; /* Imagen arriba en móviles */ }
+    .about-image img { height: 350px; }
+    .hero h1 { font-size: 2.8rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; /* Aquí iría el menú hamburguesa en el futuro */ }
+    .hero { padding-top: 120px; text-align: center; }
+    .hero-text { margin: 0 auto; }
+    .hero-btns { justify-content: center; }
+    .location-content { grid-template-columns: 1fr; }
+    .map-container { min-height: 300px; }
+    .section-title { font-size: 2rem; }
+}
+
+/* --- 10. RESPONSIVE DESIGN PROFESIONAL --- */
+
+/* --- Botón del Menú Móvil (Oculto en PC) --- */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* --- Pantallas Medianas (Tablets: 968px o menos) --- */
+@media (max-width: 968px) {
+    .about-container { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image { order: -1; } /* Imagen arriba en móviles */
+    .about-image img { height: 400px; }
+    .hero h1 { font-size: 3rem; }
+}
+
+/* --- Pantallas Pequeñas (Celulares: 768px o menos) --- */
+@media (max-width: 768px) {
+    /* Mantener espacio lateral para que nada quede pegado a los bordes */
+    .container { padding: 0 1.5rem; } 
+    
+    /* Configuración del Menú Móvil */
+    .menu-toggle { display: block; }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px; 
+        left: -100%; 
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: var(--white);
+        
+        /* ESTAS DOS LÍNEAS SON LA SOLUCIÓN */
+        display: flex !important; /* Fuerza a que se muestre */
+        z-index: 999; /* Asegura que pase por encima de las imágenes */
+        
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 2rem;
+        gap: 2rem;
+        transition: left 0.4s ease-in-out;
+        box-shadow: inset 0 10px 10px -10px rgba(0,0,0,0.1);
+    }
+    .nav-links.active { left: 0; } /* Clase que el JS activará */
+    
+    .nav-links a:not(.btn) { font-size: 1.2rem; }
+    .nav-btn { width: 80%; text-align: center; margin: 0; } /* Botón cita grande en menú */
+
+    /* Ajustes de secciones */
+    .hero { padding: 140px 0 80px; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; margin-bottom: 2rem; }
+    .hero-btns { flex-direction: column; width: 100%; gap: 1rem; }
+    .hero-btns .btn { width: 100%; text-align: center; }
+    
+    .section-title { font-size: 2.2rem; }
+    
+    .location-content { grid-template-columns: 1fr; }
+    .map-container { min-height: 350px; }
+}
+
+/* --- Celulares Pequeños (Ej. iPhone SE, Androids pequeños: 480px a 360px) --- */
+@media (max-width: 480px) {
+    .container { padding: 0 1.2rem; } /* Margen lateral cuidadoso */
+    
+    .logo-img { height: 45px; } /* Logo un poco más pequeño */
+    header.scrolled .logo-img { height: 40px; }
+    
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+    
+    .about-section, .services-section, .location-section { padding: 60px 0; }
+    
+    .about-image img { height: 300px; border-radius: 15px; }
+    .about-image::before { display: none; } /* Ocultar decoración para limpiar el diseño en 360px */
+    
+    .service-card { padding: 2rem 1.5rem; }
+    .service-card h3 { font-size: 1.3rem; }
+    
+    .location-info-card { padding: 2rem 1.5rem; }
+    .location-info-card h3 { font-size: 1.5rem; }
+    
+    .footer-content { gap: 2rem; }
+}

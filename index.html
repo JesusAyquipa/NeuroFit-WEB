@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroFit | Psicología, Terapia Física y Rehabilitación</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Tailwind CSS (sin preflight para no romper estilos previos) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false,
+                container: false
+            },
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-navy': '#1e3a8a',
+                        'brand-light': '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container nav-content">
+            <a href="#inicio" class="logo-link">
+                <img src="imagenes/image.png" alt="NeuroFit Logo" class="logo-img">
+            </a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio" class="nav-item">Inicio</a>
+                <a href="#nosotros" class="nav-item">Nosotros</a>
+                <a href="#servicios" class="nav-item">Servicios</a>
+                <a href="#especialista" class="nav-item">Especialistas</a>
+                <a href="#promociones" class="nav-item">Promociones</a>
+                <a href="#ubicacion" class="nav-item">Ubicación</a>
+                <a href="#agenda" class="btn btn-sm nav-btn nav-item text-white" style="text-decoration: none;">Separar Cita</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative py-20 lg:py-32 overflow-hidden bg-slate-50" style="background-image: none;">
+        <div class="container mx-auto px-4 relative z-10 animate-on-scroll fade-in">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Column -->
+                <div class="text-left">
+                    <span class="inline-block py-1 px-4 rounded-full bg-blue-100 text-brand-light font-bold text-sm mb-4">Nueva Experiencia en Rehabilitación</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-navy mb-6 leading-tight m-0" style="text-align: left;">
+                        Tu recuperación integral comienza en <span class="text-brand-light">NeuroFit</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-xl">
+                        Especialistas en Psicología, Terapia Física y Rehabilitación Neurológica en San Juan de Lurigancho. Combinamos ciencia y empatía para mejorar tu calidad de vida.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#ubicacion" class="bg-brand-light hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 transform hover:-translate-y-1" style="text-decoration: none;">Visítanos Hoy</a>
+                        <a href="#servicios" class="bg-white border-2 border-brand-light text-brand-light hover:bg-brand-light hover:text-white font-bold py-3 px-8 rounded-xl transition-all" style="text-decoration: none;">Ver Servicios</a>
+                    </div>
+                </div>
+                <!-- Video Column -->
+                <div class="relative mx-auto lg:ml-auto lg:mr-0 max-w-sm mt-8 lg:mt-0 group">
+                    <!-- Diseño por detrás del video -->
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-brand-light to-blue-200 rounded-[2.5rem] blur-xl opacity-60"></div>
+                    
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-gray-900 flex items-center justify-center z-10">
+                        <video id="hero-video" autoplay loop muted playsinline class="w-full h-auto" style="aspect-ratio: 9/16; object-fit: cover;">
+                            <source src="videos/TikVid.io_7436447067624443191-hd.mp4" type="video/mp4">
+                            Tu navegador no soporta videos HTML5.
+                        </video>
+                        
+                        <!-- Botón de Audio -->
+                        <button id="mute-toggle" class="absolute top-4 right-4 bg-black/40 hover:bg-black/70 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors z-20 cursor-pointer border-none shadow-md backdrop-blur-sm opacity-80 group-hover:opacity-100">
+                            <i class="fas fa-volume-mute"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const video = document.getElementById('hero-video');
+                const muteBtn = document.getElementById('mute-toggle');
+                if(video && muteBtn) {
+                    muteBtn.addEventListener('click', () => {
+                        video.muted = !video.muted;
+                        muteBtn.innerHTML = video.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+                    });
+                }
+            });
+        </script>
+    </section>
+
+    <section id="nosotros" class="py-24 bg-white relative overflow-hidden">
+        <!-- Decoración -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiNlNWU3ZWIiLz48L3N2Zz4=')] opacity-50"></div>
+        
+        <div class="container mx-auto px-4 max-w-6xl relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Imagen -->
+                <div class="relative animate-on-scroll fade-in">
+                    <div class="absolute inset-0 bg-brand-light transform translate-x-4 translate-y-4 rounded-3xl opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Sesión de Fisioterapia en NeuroFit" class="relative z-10 rounded-3xl shadow-2xl w-full h-[500px] object-cover border-8 border-white">
+                    <!-- Badge de Experiencia flotante -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-4 border border-gray-100">
+                        <div class="bg-blue-100 w-14 h-14 rounded-full flex items-center justify-center text-brand-light text-2xl font-bold flex-shrink-0">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-brand-navy m-0 leading-none">5.0</p>
+                            <p class="text-gray-500 font-medium m-0 text-sm">Calificación en Google</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Texto -->
+                <div class="animate-on-scroll slide-up mt-10 lg:mt-0">
+                    <span class="text-brand-light font-bold tracking-wider uppercase text-sm mb-2 block">Acerca de Clínica NeuroFit</span>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-brand-navy mb-6 mt-0 leading-tight" style="text-align: left;">Expertos en <span class="text-brand-light">Fisioterapia</span></h2>
+                    <p class="text-xl text-gray-600 mb-6 font-medium">Clínica líder en el distrito de San Juan de Lurigancho.</p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        En NeuroFit, entendemos que la recuperación es un camino físico y mental. Nuestro enfoque multidisciplinario está diseñado para restaurar tu movimiento, aliviar el dolor y mejorar tu calidad de vida con tratamientos de vanguardia y un trato excepcionalmente humano.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="text-brand-light text-3xl mb-4"><i class="fas fa-bullseye"></i></div>
+                            <h3 class="font-bold text-gray-800 mb-2 mt-0 text-xl">Misión</h3>
+                            <p class="text-sm text-gray-600 m-0">Brindar rehabilitación de alta calidad enfocada en tu recuperación funcional con tratamientos 100% personalizados.</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow">
+                            <div class="text-brand-light text-3xl mb-4"><i class="fas fa-eye"></i></div>
+                            <h3 class="font-bold text-gray-800 mb-2 mt-0 text-xl">Visión</h3>
+                            <p class="text-sm text-gray-600 m-0">Ser la clínica de mayor confianza en Lima Este, reconocidos por nuestra innovación y éxito comprobado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll slide-up">Nuestras Especialidades</h2>
+            <p class="section-subtitle animate-on-scroll slide-up">Un enfoque completo para tu salud física y mental.</p>
+            
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll slide-up">
+                    <div class="icon-box">
+                        <i class="fas fa-running"></i> </div>
+                    <h3>Terapia Física y Rehabilitación</h3>
+                    <p>Tratamiento personalizado para aliviar dolores musculoesqueléticos, lesiones deportivas y recuperación post-quirúrgica para restaurar tu movilidad.</p>
+                    <ul class="service-list">
+                        <li>Dolor de espalda y cuello</li>
+                        <li>Lesiones deportivas</li>
+                        <li>Rehabilitación post-operatoria</li>
+                    </ul>
+                </div>
+
+                 <div class="service-card animate-on-scroll slide-up" style="transition-delay: 0.2s;">
+                    <div class="icon-box">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Rehabilitación Neurológica</h3>
+                    <p>Terapia especializada enfocada en mejorar la funcionalidad e independencia en pacientes con afecciones del sistema nervioso.</p>
+                    <ul class="service-list">
+                        <li>Secuelas de ACV (Derrame)</li>
+                        <li>Parkinson</li>
+                        <li>Lesiones medulares</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate-on-scroll slide-up" style="transition-delay: 0.4s;">
+                    <div class="icon-box">
+                        <i class="fas fa-user-doctor"></i>
+                    </div>
+                    <h3>Psicología y Salud Mental</h3>
+                    <p>Soporte emocional y herramientas psicológicas para afrontar el proceso de rehabilitación, manejo del dolor crónico, ansiedad y estrés.</p>
+                    <ul class="service-list">
+                        <li>Acompañamiento en rehabilitación</li>
+                        <li>Manejo de ansiedad y estrés</li>
+                        <li>Terapia emocional</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CONOCE A TUS ESPECIALISTAS -->
+    <section id="especialista" class="py-20 bg-white overflow-hidden">
+        <div class="container mx-auto px-4 max-w-6xl relative">
+            
+            <!-- Controls & Title -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+                <div>
+                    <span class="text-brand-light font-bold tracking-wider uppercase text-sm mb-2 block animate-on-scroll fade-in">Nuestro Equipo</span>
+                    <h2 class="text-4xl font-extrabold text-brand-navy m-0 animate-on-scroll slide-up">Conoce a tus Especialistas</h2>
+                </div>
+                <div class="flex gap-3">
+                    <button id="prevEspecialista" class="w-12 h-12 rounded-full bg-blue-50 text-brand-light hover:bg-brand-light hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer border-none z-10">
+                        <i class="fas fa-chevron-left text-xl"></i>
+                    </button>
+                    <button id="nextEspecialista" class="w-12 h-12 rounded-full bg-blue-50 text-brand-light hover:bg-brand-light hover:text-white flex items-center justify-center transition-colors shadow-sm cursor-pointer border-none z-10">
+                        <i class="fas fa-chevron-right text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Carousel Wrapper -->
+            <div class="relative w-full overflow-hidden rounded-2xl">
+                <div id="especialistas-track" class="flex transition-transform duration-500 ease-in-out">
+                    
+                    <!-- Slide 1 (Fundadora) -->
+                    <div class="w-full flex-shrink-0 grid md:grid-cols-2 gap-12 items-center">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-50 relative h-full max-h-[500px]">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Dra. María Fernández" class="w-full h-full object-cover aspect-[4/3]">
+                        </div>
+                        <div class="py-4">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-2 m-0">Dra. María Fernández</h3>
+                            <p class="text-brand-light font-bold text-lg mb-4">Fundadora & Especialista Principal</p>
+                            <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                                Con más de 15 años de experiencia en rehabilitación física y neurológica, fundó <strong>NeuroFit</strong> con una visión clara: ofrecer un trato profundamente humano y empático, combinado con los últimos avances científicos.
+                            </p>
+                            <ul class="space-y-4 text-gray-700 font-medium p-0" style="list-style: none;">
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Especialista en Neuro-rehabilitación</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Máster en Terapia Física y del Dolor</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Trato cálido y personalizado</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 (Hermana / Co-fundadora) -->
+                    <div class="w-full flex-shrink-0 grid md:grid-cols-2 gap-12 items-center">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-50 relative h-full max-h-[500px]">
+                            <img src="https://images.unsplash.com/photo-1594824432258-f9b2d352b217?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Dra. Laura Fernández" class="w-full h-full object-cover aspect-[4/3]">
+                        </div>
+                        <div class="py-4">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-2 m-0">Dra. Laura Fernández</h3>
+                            <p class="text-brand-light font-bold text-lg mb-4">Especialista en Fisioterapia Deportiva</p>
+                            <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                                Apasionada por el movimiento y la biomecánica. Se especializa en tratar a deportistas y personas con un estilo de vida activo, ayudándolos a superar lesiones y alcanzar su máximo rendimiento de forma segura.
+                            </p>
+                            <ul class="space-y-4 text-gray-700 font-medium p-0" style="list-style: none;">
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Certificación Internacional en Biomecánica</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Rehabilitación Musculoesquelética Avanzada</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Prevención de Lesiones Deportivas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 (Psicólogo) -->
+                    <div class="w-full flex-shrink-0 grid md:grid-cols-2 gap-12 items-center">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-50 relative h-full max-h-[500px]">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Lic. Carlos Mendoza" class="w-full h-full object-cover aspect-[4/3]">
+                        </div>
+                        <div class="py-4">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-2 m-0">Lic. Carlos Mendoza</h3>
+                            <p class="text-brand-light font-bold text-lg mb-4">Psicólogo Clínico y de la Salud</p>
+                            <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                                El proceso de rehabilitación también requiere fuerza mental. Carlos acompaña a nuestros pacientes brindando herramientas psicológicas vitales para manejar el estrés, la frustración y mantener una motivación inquebrantable.
+                            </p>
+                            <ul class="space-y-4 text-gray-700 font-medium p-0" style="list-style: none;">
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Psicoterapia enfocada en dolor crónico</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Acompañamiento emocional continuo</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check-circle text-brand-light text-xl"></i> Soporte a familiares y cuidadores</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const track = document.getElementById('especialistas-track');
+                    const btnPrev = document.getElementById('prevEspecialista');
+                    const btnNext = document.getElementById('nextEspecialista');
+                    const slidesCount = track.children.length;
+                    let currentIndex = 0;
+
+                    function updateCarousel() {
+                        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    }
+
+                    btnPrev.addEventListener('click', () => {
+                        currentIndex = (currentIndex > 0) ? currentIndex - 1 : slidesCount - 1;
+                        updateCarousel();
+                    });
+
+                    btnNext.addEventListener('click', () => {
+                        currentIndex = (currentIndex < slidesCount - 1) ? currentIndex + 1 : 0;
+                        updateCarousel();
+                    });
+                });
+            </script>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: PROMOCIONES Y PAQUETES -->
+    <section id="promociones" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll slide-up">
+                <span class="text-brand-light font-bold tracking-wider uppercase text-sm mb-2 block">Ofertas Exclusivas</span>
+                <h2 class="text-4xl font-extrabold text-brand-navy mb-4" style="margin-top: 0;">Promociones y Paquetes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comienza tu recuperación con nuestros paquetes especiales diseñados para brindarte el mejor tratamiento al mejor valor.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Promo 1 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative border border-gray-100 p-8 flex flex-col h-full animate-on-scroll slide-up">
+                    <div class="absolute -top-4 -right-4 bg-brand-light text-white px-4 py-1 rounded-full text-sm font-bold shadow-md transform rotate-3 z-10">
+                        ¡20% DSCTO!
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 mt-0">Evaluación Inicial</h3>
+                    <p class="text-gray-500 mb-6 flex-grow">Diagnóstico completo físico y neurológico para armar tu plan de trabajo.</p>
+                    <div class="text-3xl font-extrabold text-brand-navy mb-6">S/ 80 <span class="text-lg text-gray-400 line-through font-normal ml-2">S/ 100</span></div>
+                    <ul class="space-y-2 mb-8 text-gray-600 text-sm p-0" style="list-style: none;">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Examen físico completo</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Evaluación postural</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Plan de tratamiento</li>
+                    </ul>
+                    <a href="#agenda" class="w-full block text-center bg-brand-navy hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition-colors mt-auto" style="text-decoration: none;">Aprovechar Promoción</a>
+                </div>
+
+                <!-- Promo 2 -->
+                <div class="bg-brand-navy rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 relative border-2 border-brand-light p-8 flex flex-col h-full transform md:-translate-y-4 animate-on-scroll slide-up z-10" style="transition-delay: 0.2s;">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-brand-light to-blue-400 text-white px-6 py-1 rounded-full text-sm font-bold shadow-md whitespace-nowrap">
+                        MÁS POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2 mt-2">Paquete 5 Sesiones</h3>
+                    <p class="text-blue-100 mb-6 flex-grow">Ideal para tratamientos de lesiones agudas y recuperación post-operatoria.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">S/ 350 <span class="text-lg text-blue-300 line-through font-normal ml-2">S/ 450</span></div>
+                    <ul class="space-y-2 mb-8 text-blue-50 text-sm p-0" style="list-style: none;">
+                        <li><i class="fas fa-check text-brand-light mr-2"></i> 5 Sesiones Terapia Física</li>
+                        <li><i class="fas fa-check text-brand-light mr-2"></i> Agentes Físicos incluidos</li>
+                        <li><i class="fas fa-check text-brand-light mr-2"></i> Masoterapia relajante</li>
+                        <li><i class="fas fa-check text-brand-light mr-2"></i> Reevaluación final gratis</li>
+                    </ul>
+                    <a href="#agenda" class="w-full block text-center bg-brand-light hover:bg-blue-400 text-white font-semibold py-3 rounded-xl transition-colors mt-auto shadow-lg" style="text-decoration: none;">Aprovechar Promoción</a>
+                </div>
+
+                <!-- Promo 3 -->
+                <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 relative border border-gray-100 p-8 flex flex-col h-full animate-on-scroll slide-up" style="transition-delay: 0.4s;">
+                    <div class="absolute -top-4 -right-4 bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md transform rotate-3 z-10">
+                        INTEGRAL
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2 mt-0">Terapia + Psicología</h3>
+                    <p class="text-gray-500 mb-6 flex-grow">Abordaje completo: mente y cuerpo para pacientes neurológicos o crónicos.</p>
+                    <div class="text-3xl font-extrabold text-brand-navy mb-6">S/ 450</div>
+                    <ul class="space-y-2 mb-8 text-gray-600 text-sm p-0" style="list-style: none;">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 4 Sesiones Terapia Física</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> 2 Sesiones Soporte Psicológico</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i> Abordaje multidisciplinario</li>
+                    </ul>
+                    <a href="#agenda" class="w-full block text-center bg-brand-navy hover:bg-blue-800 text-white font-semibold py-3 rounded-xl transition-colors mt-auto" style="text-decoration: none;">Aprovechar Promoción</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: AGENDA TU CITA -->
+    <section id="agenda" class="py-24 bg-gradient-to-b from-white to-blue-50 relative overflow-hidden">
+        <!-- Decoración de fondo -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-light rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-4 max-w-6xl relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <div class="grid lg:grid-cols-5 flex-col md:flex-row">
+                    
+                    <!-- Panel Izquierdo: Información y Beneficios -->
+                    <div class="lg:col-span-2 bg-gradient-to-br from-brand-navy to-blue-900 p-10 md:p-12 text-white flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-3xl font-extrabold mb-4 m-0 text-white" style="text-align: left;">Da el primer paso hacia tu bienestar</h2>
+                            <p class="text-blue-100 text-lg mb-8">Reserva tu cita hoy mismo. Nuestro equipo te contactará para confirmar tu horario ideal.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="bg-white/20 p-3 rounded-lg"><i class="fas fa-user-md text-xl"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-lg m-0">Atención Especializada</h4>
+                                        <p class="text-blue-100 text-sm m-0">Evaluación profunda por expertos.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="bg-white/20 p-3 rounded-lg"><i class="fas fa-clock text-xl"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-lg m-0">Flexibilidad de Horarios</h4>
+                                        <p class="text-blue-100 text-sm m-0">Nos adaptamos a tu disponibilidad.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="bg-white/20 p-3 rounded-lg"><i class="fas fa-shield-alt text-xl"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-lg m-0">Instalaciones Seguras</h4>
+                                        <p class="text-blue-100 text-sm m-0">Equipamiento de última generación.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12 bg-white/10 p-5 rounded-xl backdrop-blur-sm">
+                            <p class="text-sm text-blue-100 m-0 mb-1">¿Tienes una consulta urgente?</p>
+                            <p class="font-bold text-xl m-0"><i class="fab fa-whatsapp mr-2"></i> 986 785 075</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Derecho: Formulario -->
+                    <div class="lg:col-span-3 p-10 md:p-12 bg-white flex flex-col justify-center">
+                        <h3 class="text-3xl font-extrabold text-gray-800 mb-2 m-0">Completa tus datos</h3>
+                        <p class="text-gray-500 mb-8">Tus datos están 100% seguros con nosotros.</p>
+                        
+                        <form id="formulario-cita" action="#" method="POST" class="space-y-5">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <!-- Nombre -->
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Nombre</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="far fa-user text-gray-400"></i></div>
+                                        <input type="text" id="input-nombre" placeholder="Ej. Juan" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-brand-light focus:ring-2 focus:ring-blue-100 outline-none transition-all text-gray-700 font-medium" required>
+                                    </div>
+                                </div>
+                                <!-- Apellidos -->
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Apellidos</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="far fa-user text-gray-400"></i></div>
+                                        <input type="text" id="input-apellidos" placeholder="Ej. Pérez" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-brand-light focus:ring-2 focus:ring-blue-100 outline-none transition-all text-gray-700 font-medium" required>
+                                    </div>
+                                </div>
+                                <!-- DNI -->
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">DNI / CE</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="far fa-id-card text-gray-400"></i></div>
+                                        <input type="text" id="input-dni" placeholder="Documento" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-brand-light focus:ring-2 focus:ring-blue-100 outline-none transition-all text-gray-700 font-medium" required>
+                                    </div>
+                                </div>
+                                <!-- Teléfono -->
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Celular</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="fas fa-mobile-alt text-gray-400"></i></div>
+                                        <input type="tel" id="input-celular" placeholder="986 785 075" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-brand-light focus:ring-2 focus:ring-blue-100 outline-none transition-all text-gray-700 font-medium" required>
+                                    </div>
+                                </div>
+                                <!-- Correo -->
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Correo Electrónico</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="far fa-envelope text-gray-400"></i></div>
+                                        <input type="email" id="input-correo" placeholder="tucorreo@ejemplo.com" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-brand-light focus:ring-2 focus:ring-blue-100 outline-none transition-all text-gray-700 font-medium" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-brand-light hover:bg-brand-navy text-white text-lg font-bold py-4 rounded-xl mt-4 transition-all duration-300 shadow-[0_10px_20px_rgba(59,130,246,0.25)] hover:shadow-[0_10px_25px_rgba(30,58,138,0.35)] transform hover:-translate-y-1 cursor-pointer border-none flex items-center justify-center gap-3">
+                                <span>Agendar Mi Cita Ahora</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <p class="text-xs text-center text-gray-400 mt-4 m-0">Al agendar, aceptas nuestras políticas de tratamiento de datos.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="location-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll slide-up">Encuéntranos</h2>
+            <div class="location-content animate-on-scroll fade-in">
+                <div class="location-info-card">
+                    <h3>NeuroFit Sede Central</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Dirección:</strong>
+                            <p>Amazonas 257, San Juan de Lurigancho 15404, Lima, Perú.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="far fa-clock"></i>
+                        <div>
+                            <strong>Horario de Atención:</strong>
+                            <p>Lunes a Sábado: 9:00 a.m. – 7:00 p.m.<br>Domingos: Cerrado</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Teléfono:</strong>
+                            <p>986 785 075</p>
+                        </div>
+                    </div>
+                    <a href="#agenda" class="btn full-width animate-pulse" style="text-decoration: none;">¡Agenda tu Cita Ahora!</a>
+                </div>
+                <div class="map-container animate-on-scroll fade-in" style="transition-delay: 0.3s;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.6463371769183!2d-77.00652668561836!3d-11.999042644300256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5635c69037f%3A0x103189905637771c!2sAmazonas%20257%2C%20San%20Juan%20de%20Lurigancho%2015404!5e0!3m2!1ses-419!2spe!4v1715606000000!5m2!1ses-419!2spe" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="imagenes/image.png" alt="NeuroFit Logo Pequeño" style="height: 50px; filter: brightness(0) invert(1); object-fit: contain;">
+                <p>Recuperando movimiento, transformando vidas.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#ubicacion">Ubicación</a>
+            </div>
+            <div class="footer-contact">
+                 <h3>Contacto</h3>
+                 <p>Amazonas 257, SJL, Lima</p>
+                 <p>Teléfono: 986 785 075</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NeuroFit. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WIDGETS FLOTANTES -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+        
+        <!-- Chatbot UI (Oculto por defecto) -->
+        <div id="chatbot-window" class="bg-white rounded-2xl shadow-2xl border border-gray-100 w-80 overflow-hidden transform scale-0 origin-bottom-right transition-transform duration-300 hidden flex-col">
+            <div class="bg-brand-navy p-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2 w-10 h-10 flex items-center justify-center rounded-full"><i class="fas fa-robot text-xl"></i></div>
+                    <div>
+                        <span class="font-bold block leading-none mb-1">NeuroFit Bot</span>
+                        <span class="text-xs text-blue-200">En línea</span>
+                    </div>
+                </div>
+                <button id="close-chat" class="text-white hover:text-gray-200 cursor-pointer bg-transparent border-none text-xl"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto bg-slate-50 flex flex-col gap-3">
+                <div class="bg-white text-gray-800 p-3 rounded-tr-xl rounded-bl-xl rounded-br-xl text-sm w-4/5 self-start shadow-sm border border-gray-100">
+                    ¡Hola! 👋 Soy el asistente de NeuroFit. ¿En qué te puedo ayudar hoy?
+                </div>
+                <div class="bg-white text-gray-800 p-3 rounded-tr-xl rounded-bl-xl rounded-br-xl text-sm w-4/5 self-start shadow-sm border border-gray-100">
+                    Puedes preguntarme por: <br>
+                    <span class="text-brand-light font-bold cursor-pointer hover:underline mt-1 block">1. Horarios</span>
+                    <span class="text-brand-light font-bold cursor-pointer hover:underline block">2. Ubicación</span>
+                    <span class="text-brand-light font-bold cursor-pointer hover:underline block">3. Precios de Terapia</span>
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t border-gray-100 flex gap-2">
+                <input type="text" placeholder="Escribe un mensaje..." class="flex-grow bg-gray-50 border border-gray-200 rounded-full px-4 py-2 outline-none focus:border-brand-light text-sm">
+                <button class="bg-brand-light hover:bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center cursor-pointer border-none transition-colors flex-shrink-0"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- Botones Flotantes (WhatsApp y Chat) -->
+        <div class="flex flex-col gap-3">
+            <button id="toggle-chat" class="bg-brand-navy hover:bg-blue-900 text-white w-14 h-14 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.15)] flex items-center justify-center text-2xl transition-transform hover:scale-110 cursor-pointer border-none z-50">
+                <i class="fas fa-comment-dots"></i>
+            </button>
+            <a href="https://wa.me/51986785075" target="_blank" class="bg-[#25D366] hover:bg-green-600 text-white w-14 h-14 rounded-full shadow-[0_10px_20px_rgba(0,0,0,0.15)] flex items-center justify-center text-3xl transition-transform hover:scale-110" style="text-decoration: none;">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatWindow = document.getElementById('chatbot-window');
+            const toggleChat = document.getElementById('toggle-chat');
+            const closeChat = document.getElementById('close-chat');
+
+            // Abrir chatbot
+            toggleChat.addEventListener('click', () => {
+                chatWindow.classList.remove('hidden');
+                // Pequeño delay para permitir que la animación CSS se active
+                setTimeout(() => chatWindow.classList.remove('scale-0'), 10);
+            });
+
+            // Cerrar chatbot
+            closeChat.addEventListener('click', () => {
+                chatWindow.classList.add('scale-0');
+                // Esperar a que termine la animación para ocultarlo
+                setTimeout(() => chatWindow.classList.add('hidden'), 300);
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+    <script >
+        document.addEventListener("DOMContentLoaded", () => {
+    const formulario = document.getElementById("formulario-cita");
+
+    formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault(); // Evita que la página se recargue
+
+        // 1. Capturamos los datos del diseño
+        const nuevoPaciente = {
+            nombre: document.getElementById("input-nombre").value,
+            apellidos: document.getElementById("input-apellidos").value,
+            dni: document.getElementById("input-dni").value,
+            telefono: document.getElementById("input-celular").value,
+            correo: document.getElementById("input-correo").value
+            // Nota: No puse fechaNacimiento porque vi que no está en tu diseño actual, ¡y está bien porque lo pusimos como opcional en Java!
+        };
+
+        try {
+            // 2. Enviamos los datos a tu API de Java
+            const respuesta = await fetch("http://localhost:8080/api/pacientes", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(nuevoPaciente)
+            });
+
+            if (respuesta.ok) {
+                alert("¡Cita agendada con éxito! Nos contactaremos pronto.");
+                formulario.reset(); // Limpia los campos
+            } else {
+                alert("Hubo un problema al agendar la cita. Revisa tus datos.");
+            }
+        } catch (error) {
+            console.error("Error al conectar con el servidor:", error);
+            alert("Error de conexión. Asegúrate de que el backend esté encendido.");
+        }
+    });
+});
+    </script>
+</body>
+</html>
