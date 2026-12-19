@@ -12,7 +12,7 @@ Sitio web responsivo de **NeuroFit**, un centro de psicología, terapia física 
 
 - **Landing page responsiva** con menú móvil, video de portada (con botón para activar/silenciar el sonido) y animaciones al hacer scroll.
 - Secciones de **nosotros, especialidades, especialistas (carrusel), promociones y ubicación**.
-- **Formulario de reserva de citas**: envía los datos del paciente (nombre, apellidos, DNI, celular y correo) a la API con `POST /api/pacientes`. Si el DNI ya estaba registrado, la API actualiza sus datos de contacto. Tras un registro exitoso, abre WhatsApp con un mensaje listo que incluye el **motivo de consulta**.
+- **Formulario de reserva de citas**: envía los datos del paciente (nombre, apellidos, DNI, celular y correo) a la API con `POST /api/pacientes`. Si el DNI ya estaba registrado, la API actualiza sus datos de contacto. Si algún dato no pasa la validación de la API, muestra el detalle de cada campo. Tras un registro exitoso, abre WhatsApp con un mensaje listo que incluye el **motivo de consulta**.
 - **Chatbot de preguntas frecuentes**: ventana flotante con respuestas sobre horarios, ubicación y precios.
 - Botón flotante de **WhatsApp** y manejo de errores de conexión con el servidor.
 

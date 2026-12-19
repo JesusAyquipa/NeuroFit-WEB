@@ -97,6 +97,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
                     window.open(urlWhatsApp, '_blank');
+                } else if (response.status === 400) {
+                    // La API devuelve { mensaje, errores: { campo: "detalle" } } cuando falla la validación
+                    const error = await response.json().catch(() => null);
+                    const detalles = error && error.errores ? Object.values(error.errores) : [];
+                    alert('Revisa los datos del formulario:\n\n- ' + (detalles.length ? detalles.join('\n- ') : 'Datos inválidos'));
                 } else {
                     alert('Hubo un problema al registrar sus datos. Por favor, intente nuevamente.');
                 }
