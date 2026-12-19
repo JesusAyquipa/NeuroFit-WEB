@@ -606,45 +606,5 @@
         });
     </script>
     <script src="script.js"></script>
-    <script >
-        document.addEventListener("DOMContentLoaded", () => {
-    const formulario = document.getElementById("formulario-cita");
-
-    formulario.addEventListener("submit", async (evento) => {
-        evento.preventDefault(); // Evita que la página se recargue
-
-        // 1. Capturamos los datos del diseño
-        const nuevoPaciente = {
-            nombre: document.getElementById("input-nombre").value,
-            apellidos: document.getElementById("input-apellidos").value,
-            dni: document.getElementById("input-dni").value,
-            telefono: document.getElementById("input-celular").value,
-            correo: document.getElementById("input-correo").value
-            // Nota: No puse fechaNacimiento porque vi que no está en tu diseño actual, ¡y está bien porque lo pusimos como opcional en Java!
-        };
-
-        try {
-            // 2. Enviamos los datos a tu API de Java
-            const respuesta = await fetch("http://localhost:8080/api/pacientes", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(nuevoPaciente)
-            });
-
-            if (respuesta.ok) {
-                alert("¡Cita agendada con éxito! Nos contactaremos pronto.");
-                formulario.reset(); // Limpia los campos
-            } else {
-                alert("Hubo un problema al agendar la cita. Revisa tus datos.");
-            }
-        } catch (error) {
-            console.error("Error al conectar con el servidor:", error);
-            alert("Error de conexión. Asegúrate de que el backend esté encendido.");
-        }
-    });
-});
-    </script>
 </body>
 </html>
