@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Simular tiempo de escritura del bot
                 setTimeout(() => {
                     if (optionText.includes('1. Horarios')) {
-                        addBotMessage('Atendemos de Lunes a Sábado de 8:00 AM a 8:00 PM.');
+                        addBotMessage('Atendemos de lunes a sábado de 8:00 a.m. a 8:00 p.m. Los domingos permanecemos cerrados.');
                     } else if (optionText.includes('2. Ubicación')) {
                         addBotMessage('Nos encontramos en Amazonas 257, San Juan de Lurigancho 15404, Lima.');
                     } else if (optionText.includes('3. Precios de Terapia')) {
