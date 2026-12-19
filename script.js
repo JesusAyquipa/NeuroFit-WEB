@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const dni = document.getElementById('input-dni').value.trim();
             const celular = document.getElementById('input-celular').value.trim();
             const correo = document.getElementById('input-correo').value.trim();
+            const motivo = document.getElementById('input-motivo').value.trim();
 
             // Crear objeto JSON
             const payload = {
@@ -92,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     formularioCita.reset();
 
                     const numeroWhatsApp = '51986785075';
-                    const mensaje = `¡Hola equipo de NeuroFit! 🧠💪 Acabo de registrar mis datos en la página web. Mi nombre es ${nombre} ${apellidos}. Me gustaría coordinar el horario para mi cita, por favor.`;
+                    const mensaje = `¡Hola equipo de NeuroFit! 🧠💪 Acabo de registrar mis datos en la web. Mi nombre es ${nombre}. Me gustaría coordinar una cita. Mi motivo de consulta o dolencia principal es: ${motivo}.`;
                     
                     const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
                     window.open(urlWhatsApp, '_blank');
@@ -103,6 +104,72 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.error('Error al enviar el formulario:', error);
                 alert('Hubo un problema de conexión con el servidor. Por favor, intente de nuevo más tarde.');
             }
+        });
+    }
+
+    // 5. Lógica interactiva del Chatbot
+    const chatContainer = document.querySelector('#chatbot-window .overflow-y-auto');
+    const chatOptions = document.querySelectorAll('#chatbot-window span.cursor-pointer');
+
+    if (chatContainer && chatOptions.length > 0) {
+        // Función para agregar mensaje del bot
+        function addBotMessage(text) {
+            const messageDiv = document.createElement('div');
+            // Clases de Tailwind para mensaje del bot
+            messageDiv.className = 'bg-white text-gray-800 p-3 rounded-tr-xl rounded-bl-xl rounded-br-xl text-sm w-4/5 self-start shadow-sm border border-gray-100 opacity-0 transform translate-y-4 transition-all duration-300';
+            messageDiv.textContent = text;
+            
+            chatContainer.appendChild(messageDiv);
+            
+            // Hacer scroll hacia abajo suavemente
+            chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+            });
+            
+            // Efecto de aparición
+            setTimeout(() => {
+                messageDiv.classList.remove('opacity-0', 'translate-y-4');
+            }, 50);
+        }
+
+        // Función para agregar mensaje del usuario
+        function addUserMessage(text) {
+            const messageDiv = document.createElement('div');
+            // Clases de Tailwind para mensaje del usuario
+            messageDiv.className = 'bg-brand-light text-white p-3 rounded-tl-xl rounded-bl-xl rounded-br-xl text-sm w-4/5 self-end shadow-sm opacity-0 transform translate-y-4 transition-all duration-300';
+            messageDiv.textContent = text;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+            });
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('opacity-0', 'translate-y-4');
+            }, 50);
+        }
+
+        // Asignar eventos a las opciones predefinidas
+        chatOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const optionText = this.textContent;
+                
+                // Mostrar lo que el usuario seleccionó
+                addUserMessage(optionText);
+                
+                // Simular tiempo de escritura del bot
+                setTimeout(() => {
+                    if (optionText.includes('1. Horarios')) {
+                        addBotMessage('Atendemos de Lunes a Sábado de 8:00 AM a 8:00 PM.');
+                    } else if (optionText.includes('2. Ubicación')) {
+                        addBotMessage('Nos encontramos en Amazonas 257, San Juan de Lurigancho 15404, Lima.');
+                    } else if (optionText.includes('3. Precios de Terapia')) {
+                        addBotMessage('Nuestros precios varían según la evaluación inicial. Por favor, agenda una cita en el formulario para darte un presupuesto exacto.');
+                    }
+                }, 700);
+            });
         });
     }
 });
