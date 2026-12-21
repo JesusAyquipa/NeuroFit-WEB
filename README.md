@@ -2,6 +2,14 @@
 
 Sitio web responsivo de **NeuroFit**, un centro de psicología, terapia física y rehabilitación. Presenta los servicios y especialistas del centro y permite que un paciente registre sus datos para agendar una cita. Consume la API REST [NeuroFit-API](https://github.com/JesusAyquipa/NeuroFit-API).
 
+Forma parte de un proyecto full-stack de tres repositorios:
+
+| Repositorio | Qué es |
+|-------------|--------|
+| [NeuroFit-API](https://github.com/JesusAyquipa/NeuroFit-API) | API REST con Spring Boot 4, PostgreSQL y JWT |
+| **NeuroFit-WEB** | Esta web pública donde los pacientes se registran |
+| [NeuroFit-Admin](https://github.com/JesusAyquipa/NeuroFit-Admin) | Panel administrativo en React: agenda, citas y pacientes |
+
 ## Tecnologías
 
 - **HTML5, CSS3 y JavaScript** (sin frameworks)
